@@ -4,6 +4,8 @@ This file is a browser-side Slack message capture helper.
 
 It is meant to be pasted into the DevTools console while viewing Slack in a web browser. Once loaded, it captures Slack API responses for channel history and thread replies, keeps them in memory, and lets you download the collected data as a JSON file.
 
+In this repo, this script is the manual fallback path. The primary workflow is the side-loaded Chrome extension in `chrome-extension/`.
+
 ## What it captures
 
 The script watches Slack web requests to:
@@ -147,9 +149,9 @@ Notes:
 
 ## Suggested workflow with this repo
 
-1. Use `slack_pull_data.js` in the Slack web app and download the JSON.
-2. Convert the JSON into XLSX using `slack_json_to_xls.py`.
-3. If you want a click-based workflow, load the extension scaffold in `chrome-extension/`.
+1. Use the Chrome extension in `chrome-extension/` for the normal workflow.
+2. Use `slack_pull_data.js` only when you want or need the manual DevTools path.
+3. Convert captured JSON into XLSX using `slack_json_to_xls.py` if you are working from the command line.
 
 ## Can this be packaged as a Chrome extension?
 
