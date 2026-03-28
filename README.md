@@ -47,16 +47,20 @@ Python converter that reads Slack JSON variants and writes a tabular `.xlsx` fil
 python slack_json_to_xls.py input.json output.xlsx
 ```
 
-## Chrome Extension
+## Load The Chrome Extension
 
 The repo now includes a minimal Chrome extension in `chrome-extension/` for a click-based workflow.
 
-### Load it in Chrome
+### Install It In Chrome
 
 1. Open `chrome://extensions`.
-2. Enable Developer Mode.
+2. Turn on `Developer mode`.
 3. Click `Load unpacked`.
 4. Select the repo's `chrome-extension/` directory.
+
+After loading, Chrome should show a new extension named `Slack Capture Export`.
+
+If you change files in `chrome-extension/`, go back to `chrome://extensions` and click the extension's reload button before testing again.
 
 ### Use it on Slack Web
 
