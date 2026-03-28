@@ -8,6 +8,14 @@ Focused tools for:
 
 This repo is intentionally narrow. The immediate goal is a practical capture workflow that works today, followed by a simple Chrome extension so users can click a button instead of pasting code into DevTools.
 
+## Important Notice
+
+This project is not affiliated with, endorsed by, or sponsored by Slack.
+
+Use of these tools may violate Slack terms, workplace policies, retention rules, export restrictions, or other legal obligations depending on how and where they are used. Only use this project with authorization from the relevant workspace owner or administrator, and only for data you are independently authorized to access and export.
+
+This project is provided "as is", without warranty of any kind, and use is at your own risk. To the maximum extent permitted by law, the maintainers disclaim liability arising from use of this project. See `LEGAL.md`, `PRIVACY.md`, and `LICENSE` for additional details.
+
 ## Current Tools
 
 ### `slack_pull_data.js`
@@ -38,6 +46,38 @@ Python converter that reads Slack JSON variants and writes a tabular `.xlsx` fil
 ```bash
 python slack_json_to_xls.py input.json output.xlsx
 ```
+
+## Chrome Extension
+
+The repo now includes a minimal Chrome extension in `chrome-extension/` for a click-based workflow.
+
+### Load it in Chrome
+
+1. Open `chrome://extensions`.
+2. Enable Developer Mode.
+3. Click `Load unpacked`.
+4. Select the repo's `chrome-extension/` directory.
+
+### Use it on Slack Web
+
+1. Open Slack Web in Chrome.
+2. Click the extension icon.
+3. Click `Start Capture`.
+4. Scroll the channel and open any threads you want included.
+5. Click `Refresh Stats` to confirm messages are being collected.
+6. Click `Download JSON` to save the capture.
+
+Important:
+
+- the extension uses the same capture approach as `slack_pull_data.js`
+- it only captures requests that happen after capture starts
+- users still need to scroll and open threads so Slack actually loads the data
+
+## Distribution Recommendation
+
+If you want the broadest practical distribution with lower risk, publish this project as source code for self-hosting or manual sideloading and avoid claiming that it is approved by Slack or suitable for the Chrome Web Store in its current form.
+
+Because the extension works by injecting a page hook into Slack Web and capturing message traffic loaded in the browser, public distribution carries meaningful platform-policy risk that disclaimers alone do not eliminate.
 
 ## Target Repo Structure
 
@@ -77,4 +117,4 @@ This keeps the original DevTools workflow available while making the extension t
 
 ## Status
 
-The repo now contains an initial `chrome-extension/` scaffold that starts this milestone. The extension is meant to stay simple and practical rather than becoming a large browser app.
+The repo now contains a working first-pass `chrome-extension/` scaffold for the initial milestone. The extension is meant to stay simple and practical rather than becoming a large browser app.

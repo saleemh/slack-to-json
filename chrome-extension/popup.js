@@ -109,6 +109,25 @@ async function runAction(action) {
   }
 }
 
+async function initializePopup() {
+  setBusy(true);
+  setMessage("");
+
+  try {
+    const tab = await getActiveSlackTab();
+    const result = await sendTabMessage(tab.id, { type: "GET_STATS" });
+    setStatus(result);
+    setMessage("Capture stats refreshed.");
+  } catch (error) {
+    setStatus(
+      "Open Slack Web, click Start Capture, then scroll channels and open threads to load data."
+    );
+    setMessage("", false);
+  } finally {
+    setBusy(false);
+  }
+}
+
 buttons.start.addEventListener("click", () => {
   runAction({ type: "START_CAPTURE" });
 });
@@ -125,4 +144,4 @@ buttons.reset.addEventListener("click", () => {
   runAction({ type: "RESET_CAPTURE" });
 });
 
-runAction({ type: "GET_STATS" });
+initializePopup();

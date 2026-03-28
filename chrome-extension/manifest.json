@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Slack Capture Export",
   "version": "0.1.0",
-  "description": "Capture Slack Web history and thread replies, then export JSON.",
+  "description": "User-triggered local export of Slack Web data already loaded in the active tab.",
   "permissions": [
     "activeTab",
     "downloads",

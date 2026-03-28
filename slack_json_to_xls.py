@@ -4,7 +4,7 @@
 Convert Slack DM/export JSON into a tabular Excel file.
 
 Usage (bash/zsh):
-  python slack_json_to_excel.py input.json output.xlsx
+  python slack_json_to_xls.py input.json output.xlsx
 
 Requirements:
   - Python 3.8+
@@ -226,7 +226,7 @@ def normalize_messages(msgs: List[Dict[str, Any]]) -> pd.DataFrame:
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python slack_json_to_excel.py input.json output.xlsx")
+        print("Usage: python slack_json_to_xls.py input.json output.xlsx")
         sys.exit(1)
     in_path = sys.argv[1]
     out_path = sys.argv[2]
