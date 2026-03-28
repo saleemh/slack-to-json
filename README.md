@@ -65,13 +65,14 @@ The repo now includes a minimal Chrome extension in `chrome-extension/` for a cl
 3. Click `Start Capture`.
 4. Scroll the channel and open any threads you want included.
 5. Click `Refresh Stats` to confirm messages are being collected.
-6. Click `Download JSON` to save the capture.
+6. Click `Download JSON` to save the raw capture, or `Export XLSX` to save a spreadsheet directly.
 
 Important:
 
 - the extension uses the same capture approach as `slack_pull_data.js`
 - it only captures requests that happen after capture starts
 - users still need to scroll and open threads so Slack actually loads the data
+- the XLSX export is produced locally in the browser from the captured JSON data
 
 ## Distribution Recommendation
 

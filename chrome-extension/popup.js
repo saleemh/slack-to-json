@@ -3,7 +3,8 @@ const messageEl = document.getElementById("message");
 const buttons = {
   start: document.getElementById("startBtn"),
   stats: document.getElementById("statsBtn"),
-  download: document.getElementById("downloadBtn"),
+  downloadJson: document.getElementById("downloadJsonBtn"),
+  downloadXlsx: document.getElementById("downloadXlsxBtn"),
   reset: document.getElementById("resetBtn"),
 };
 
@@ -72,7 +73,7 @@ async function runAction(action) {
     const tab = await getActiveSlackTab();
     const result = await sendTabMessage(tab.id, action);
 
-    if (action.type === "DOWNLOAD_CAPTURE") {
+    if (action.type === "DOWNLOAD_CAPTURE" && action.format === "json") {
       const blob = new Blob([JSON.stringify(result.data, null, 2)], {
         type: "application/json",
       });
@@ -90,6 +91,26 @@ async function runAction(action) {
 
       setStatus(result.meta);
       setMessage(`Downloaded ${result.filename}`);
+      return;
+    }
+
+    if (action.type === "DOWNLOAD_CAPTURE" && action.format === "xlsx") {
+      const xlsxFilename = result.filename.replace(/\.json$/i, ".xlsx");
+      const blob = window.SlackCaptureExporters.buildCaptureXlsxBlob(result.data);
+      const url = URL.createObjectURL(blob);
+
+      try {
+        await chrome.downloads.download({
+          url,
+          filename: xlsxFilename,
+          saveAs: true,
+        });
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      setStatus(result.meta);
+      setMessage(`Exported ${xlsxFilename}`);
       return;
     }
 
@@ -136,8 +157,12 @@ buttons.stats.addEventListener("click", () => {
   runAction({ type: "GET_STATS" });
 });
 
-buttons.download.addEventListener("click", () => {
-  runAction({ type: "DOWNLOAD_CAPTURE", threads: true });
+buttons.downloadJson.addEventListener("click", () => {
+  runAction({ type: "DOWNLOAD_CAPTURE", threads: true, format: "json" });
+});
+
+buttons.downloadXlsx.addEventListener("click", () => {
+  runAction({ type: "DOWNLOAD_CAPTURE", threads: true, format: "xlsx" });
 });
 
 buttons.reset.addEventListener("click", () => {

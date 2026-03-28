@@ -20,7 +20,8 @@
       <div class="actions">
         <button id="startBtn" type="button">Start Capture</button>
         <button id="statsBtn" type="button">Refresh Stats</button>
-        <button id="downloadBtn" type="button">Download JSON</button>
+        <button id="downloadJsonBtn" type="button">Download JSON</button>
+        <button id="downloadXlsxBtn" type="button">Export XLSX</button>
         <button id="resetBtn" type="button">Reset Capture</button>
       </div>
 
@@ -32,6 +33,8 @@
       <p id="message" class="message"></p>
     </main>
 
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="exporters.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>
