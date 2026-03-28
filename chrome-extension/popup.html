@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slack Capture Export</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <h1>Slack Capture</h1>
+      <p class="subtitle">Capture Slack Web history and thread replies.</p>
+
+      <div class="actions">
+        <button id="startBtn" type="button">Start Capture</button>
+        <button id="statsBtn" type="button">Refresh Stats</button>
+        <button id="downloadBtn" type="button">Download JSON</button>
+        <button id="resetBtn" type="button">Reset Capture</button>
+      </div>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <pre id="status">Checking active tab...</pre>
+      </section>
+
+      <p id="message" class="message"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
